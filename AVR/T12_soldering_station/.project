@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>Programs_for_test</name>
+	<comment></comment>
+	<projects>
+		<project>GLCD_128x64_test_4bit</project>
+		<project>GLCD_128x64_test_8bit</project>
+		<project>LCD_128x64_test</project>
+		<project>LCD_16x2_4bit_test_with_library</project>
+		<project>LCD16x2_4bit_test_without_library</project>
+		<project>LED_on_off_switch</project>
+		<project>Test-arduino</project>
+		<project>UART_Test</project>
+	</projects>
+	<buildSpec>
+	</buildSpec>
+	<natures>
+	</natures>
+</projectDescription>

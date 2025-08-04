@@ -1,0 +1,6 @@
+../Src/main.c:28:5:main	16	static
+../Src/main.c:46:6:ADC_Calibration	8	static
+../Src/main.c:54:6:ADC_Init	8	static
+../Src/main.c:63:6:ADC_enable	8	static
+../Src/main.c:70:6:ADC_disable	8	static
+../Src/main.c:79:10:ADC_Read	8	static

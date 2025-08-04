@@ -1,0 +1,257 @@
+
+LCD16x2_4bit_test_without_library.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000020  00800100  000001f6  0000026a  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         000001f6  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .comment      00000030  00000000  00000000  0000028a  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  000002bc  2**2
+                  CONTENTS, READONLY
+  4 .debug_info   000005f4  00000000  00000000  000002fc  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_abbrev 000005a2  00000000  00000000  000008f0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_line   0000001a  00000000  00000000  00000e92  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_str    00000208  00000000  00000000  00000eac  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 34 00 	jmp	0x68	; 0x68 <__ctors_end>
+   4:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+   8:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+   c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  10:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  14:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  18:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  1c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  20:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  24:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  28:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  2c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  30:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  34:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  38:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  3c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  40:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  44:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  48:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  4c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  50:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  54:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  58:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  5c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  60:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  64:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+
+00000068 <__ctors_end>:
+  68:	11 24       	eor	r1, r1
+  6a:	1f be       	out	0x3f, r1	; 63
+  6c:	cf ef       	ldi	r28, 0xFF	; 255
+  6e:	d8 e0       	ldi	r29, 0x08	; 8
+  70:	de bf       	out	0x3e, r29	; 62
+  72:	cd bf       	out	0x3d, r28	; 61
+
+00000074 <__do_copy_data>:
+  74:	11 e0       	ldi	r17, 0x01	; 1
+  76:	a0 e0       	ldi	r26, 0x00	; 0
+  78:	b1 e0       	ldi	r27, 0x01	; 1
+  7a:	e6 ef       	ldi	r30, 0xF6	; 246
+  7c:	f1 e0       	ldi	r31, 0x01	; 1
+  7e:	02 c0       	rjmp	.+4      	; 0x84 <__do_copy_data+0x10>
+  80:	05 90       	lpm	r0, Z+
+  82:	0d 92       	st	X+, r0
+  84:	a0 32       	cpi	r26, 0x20	; 32
+  86:	b1 07       	cpc	r27, r17
+  88:	d9 f7       	brne	.-10     	; 0x80 <__do_copy_data+0xc>
+  8a:	0e 94 eb 00 	call	0x1d6	; 0x1d6 <main>
+  8e:	0c 94 f9 00 	jmp	0x1f2	; 0x1f2 <_exit>
+
+00000092 <__bad_interrupt>:
+  92:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000096 <LCD_Command>:
+  96:	9b b1       	in	r25, 0x0b	; 11
+  98:	9f 70       	andi	r25, 0x0F	; 15
+  9a:	28 2f       	mov	r18, r24
+  9c:	20 7f       	andi	r18, 0xF0	; 240
+  9e:	92 2b       	or	r25, r18
+  a0:	9b b9       	out	0x0b, r25	; 11
+  a2:	58 98       	cbi	0x0b, 0	; 11
+  a4:	59 9a       	sbi	0x0b, 1	; 11
+  a6:	35 e0       	ldi	r19, 0x05	; 5
+  a8:	3a 95       	dec	r19
+  aa:	f1 f7       	brne	.-4      	; 0xa8 <LCD_Command+0x12>
+  ac:	00 00       	nop
+  ae:	59 98       	cbi	0x0b, 1	; 11
+  b0:	ef e1       	ldi	r30, 0x1F	; 31
+  b2:	f3 e0       	ldi	r31, 0x03	; 3
+  b4:	31 97       	sbiw	r30, 0x01	; 1
+  b6:	f1 f7       	brne	.-4      	; 0xb4 <LCD_Command+0x1e>
+  b8:	00 c0       	rjmp	.+0      	; 0xba <LCD_Command+0x24>
+  ba:	00 00       	nop
+  bc:	2b b1       	in	r18, 0x0b	; 11
+  be:	2f 70       	andi	r18, 0x0F	; 15
+  c0:	f0 e1       	ldi	r31, 0x10	; 16
+  c2:	8f 9f       	mul	r24, r31
+  c4:	c0 01       	movw	r24, r0
+  c6:	11 24       	eor	r1, r1
+  c8:	82 2b       	or	r24, r18
+  ca:	8b b9       	out	0x0b, r24	; 11
+  cc:	59 9a       	sbi	0x0b, 1	; 11
+  ce:	35 e0       	ldi	r19, 0x05	; 5
+  d0:	3a 95       	dec	r19
+  d2:	f1 f7       	brne	.-4      	; 0xd0 <LCD_Command+0x3a>
+  d4:	00 00       	nop
+  d6:	59 98       	cbi	0x0b, 1	; 11
+  d8:	8f e3       	ldi	r24, 0x3F	; 63
+  da:	9f e1       	ldi	r25, 0x1F	; 31
+  dc:	01 97       	sbiw	r24, 0x01	; 1
+  de:	f1 f7       	brne	.-4      	; 0xdc <LCD_Command+0x46>
+  e0:	00 c0       	rjmp	.+0      	; 0xe2 <LCD_Command+0x4c>
+  e2:	00 00       	nop
+  e4:	08 95       	ret
+
+000000e6 <LCD_Char>:
+  e6:	9b b1       	in	r25, 0x0b	; 11
+  e8:	9f 70       	andi	r25, 0x0F	; 15
+  ea:	28 2f       	mov	r18, r24
+  ec:	20 7f       	andi	r18, 0xF0	; 240
+  ee:	92 2b       	or	r25, r18
+  f0:	9b b9       	out	0x0b, r25	; 11
+  f2:	58 9a       	sbi	0x0b, 0	; 11
+  f4:	59 9a       	sbi	0x0b, 1	; 11
+  f6:	35 e0       	ldi	r19, 0x05	; 5
+  f8:	3a 95       	dec	r19
+  fa:	f1 f7       	brne	.-4      	; 0xf8 <LCD_Char+0x12>
+  fc:	00 00       	nop
+  fe:	59 98       	cbi	0x0b, 1	; 11
+ 100:	ef e1       	ldi	r30, 0x1F	; 31
+ 102:	f3 e0       	ldi	r31, 0x03	; 3
+ 104:	31 97       	sbiw	r30, 0x01	; 1
+ 106:	f1 f7       	brne	.-4      	; 0x104 <LCD_Char+0x1e>
+ 108:	00 c0       	rjmp	.+0      	; 0x10a <LCD_Char+0x24>
+ 10a:	00 00       	nop
+ 10c:	2b b1       	in	r18, 0x0b	; 11
+ 10e:	2f 70       	andi	r18, 0x0F	; 15
+ 110:	f0 e1       	ldi	r31, 0x10	; 16
+ 112:	8f 9f       	mul	r24, r31
+ 114:	c0 01       	movw	r24, r0
+ 116:	11 24       	eor	r1, r1
+ 118:	82 2b       	or	r24, r18
+ 11a:	8b b9       	out	0x0b, r24	; 11
+ 11c:	59 9a       	sbi	0x0b, 1	; 11
+ 11e:	35 e0       	ldi	r19, 0x05	; 5
+ 120:	3a 95       	dec	r19
+ 122:	f1 f7       	brne	.-4      	; 0x120 <LCD_Char+0x3a>
+ 124:	00 00       	nop
+ 126:	59 98       	cbi	0x0b, 1	; 11
+ 128:	8f e3       	ldi	r24, 0x3F	; 63
+ 12a:	9f e1       	ldi	r25, 0x1F	; 31
+ 12c:	01 97       	sbiw	r24, 0x01	; 1
+ 12e:	f1 f7       	brne	.-4      	; 0x12c <LCD_Char+0x46>
+ 130:	00 c0       	rjmp	.+0      	; 0x132 <LCD_Char+0x4c>
+ 132:	00 00       	nop
+ 134:	08 95       	ret
+
+00000136 <LCD_Init>:
+ 136:	8f ef       	ldi	r24, 0xFF	; 255
+ 138:	8a b9       	out	0x0a, r24	; 10
+ 13a:	2f ef       	ldi	r18, 0xFF	; 255
+ 13c:	89 ef       	ldi	r24, 0xF9	; 249
+ 13e:	90 e0       	ldi	r25, 0x00	; 0
+ 140:	21 50       	subi	r18, 0x01	; 1
+ 142:	80 40       	sbci	r24, 0x00	; 0
+ 144:	90 40       	sbci	r25, 0x00	; 0
+ 146:	e1 f7       	brne	.-8      	; 0x140 <LCD_Init+0xa>
+ 148:	00 c0       	rjmp	.+0      	; 0x14a <LCD_Init+0x14>
+ 14a:	00 00       	nop
+ 14c:	82 e0       	ldi	r24, 0x02	; 2
+ 14e:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 152:	88 e2       	ldi	r24, 0x28	; 40
+ 154:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 158:	8c e0       	ldi	r24, 0x0C	; 12
+ 15a:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 15e:	86 e0       	ldi	r24, 0x06	; 6
+ 160:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 164:	81 e0       	ldi	r24, 0x01	; 1
+ 166:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 16a:	8f e3       	ldi	r24, 0x3F	; 63
+ 16c:	9f e1       	ldi	r25, 0x1F	; 31
+ 16e:	01 97       	sbiw	r24, 0x01	; 1
+ 170:	f1 f7       	brne	.-4      	; 0x16e <LCD_Init+0x38>
+ 172:	00 c0       	rjmp	.+0      	; 0x174 <LCD_Init+0x3e>
+ 174:	00 00       	nop
+ 176:	08 95       	ret
+
+00000178 <LCD_String>:
+ 178:	cf 93       	push	r28
+ 17a:	df 93       	push	r29
+ 17c:	ec 01       	movw	r28, r24
+ 17e:	89 91       	ld	r24, Y+
+ 180:	88 23       	and	r24, r24
+ 182:	19 f0       	breq	.+6      	; 0x18a <LCD_String+0x12>
+ 184:	0e 94 73 00 	call	0xe6	; 0xe6 <LCD_Char>
+ 188:	fa cf       	rjmp	.-12     	; 0x17e <LCD_String+0x6>
+ 18a:	df 91       	pop	r29
+ 18c:	cf 91       	pop	r28
+ 18e:	08 95       	ret
+
+00000190 <LCD_String_xy>:
+ 190:	cf 93       	push	r28
+ 192:	df 93       	push	r29
+ 194:	ea 01       	movw	r28, r20
+ 196:	81 11       	cpse	r24, r1
+ 198:	05 c0       	rjmp	.+10     	; 0x1a4 <LCD_String_xy+0x14>
+ 19a:	60 31       	cpi	r22, 0x10	; 16
+ 19c:	58 f4       	brcc	.+22     	; 0x1b4 <LCD_String_xy+0x24>
+ 19e:	86 2f       	mov	r24, r22
+ 1a0:	80 68       	ori	r24, 0x80	; 128
+ 1a2:	06 c0       	rjmp	.+12     	; 0x1b0 <LCD_String_xy+0x20>
+ 1a4:	81 30       	cpi	r24, 0x01	; 1
+ 1a6:	31 f4       	brne	.+12     	; 0x1b4 <LCD_String_xy+0x24>
+ 1a8:	60 31       	cpi	r22, 0x10	; 16
+ 1aa:	20 f4       	brcc	.+8      	; 0x1b4 <LCD_String_xy+0x24>
+ 1ac:	86 2f       	mov	r24, r22
+ 1ae:	80 6c       	ori	r24, 0xC0	; 192
+ 1b0:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 1b4:	ce 01       	movw	r24, r28
+ 1b6:	df 91       	pop	r29
+ 1b8:	cf 91       	pop	r28
+ 1ba:	0c 94 bc 00 	jmp	0x178	; 0x178 <LCD_String>
+
+000001be <LCD_Clear>:
+ 1be:	81 e0       	ldi	r24, 0x01	; 1
+ 1c0:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 1c4:	8f e3       	ldi	r24, 0x3F	; 63
+ 1c6:	9f e1       	ldi	r25, 0x1F	; 31
+ 1c8:	01 97       	sbiw	r24, 0x01	; 1
+ 1ca:	f1 f7       	brne	.-4      	; 0x1c8 <LCD_Clear+0xa>
+ 1cc:	00 c0       	rjmp	.+0      	; 0x1ce <LCD_Clear+0x10>
+ 1ce:	00 00       	nop
+ 1d0:	80 e8       	ldi	r24, 0x80	; 128
+ 1d2:	0c 94 4b 00 	jmp	0x96	; 0x96 <LCD_Command>
+
+000001d6 <main>:
+ 1d6:	0e 94 9b 00 	call	0x136	; 0x136 <LCD_Init>
+ 1da:	82 e0       	ldi	r24, 0x02	; 2
+ 1dc:	91 e0       	ldi	r25, 0x01	; 1
+ 1de:	0e 94 bc 00 	call	0x178	; 0x178 <LCD_String>
+ 1e2:	80 ec       	ldi	r24, 0xC0	; 192
+ 1e4:	0e 94 4b 00 	call	0x96	; 0x96 <LCD_Command>
+ 1e8:	81 e1       	ldi	r24, 0x11	; 17
+ 1ea:	91 e0       	ldi	r25, 0x01	; 1
+ 1ec:	0e 94 bc 00 	call	0x178	; 0x178 <LCD_String>
+ 1f0:	ff cf       	rjmp	.-2      	; 0x1f0 <main+0x1a>
+
+000001f2 <_exit>:
+ 1f2:	f8 94       	cli
+
+000001f4 <__stop_program>:
+ 1f4:	ff cf       	rjmp	.-2      	; 0x1f4 <__stop_program>

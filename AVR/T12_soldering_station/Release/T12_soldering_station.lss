@@ -1,0 +1,356 @@
+
+T12_soldering_station.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000252  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000050  00800060  00000252  000002c6  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .comment      00000030  00000000  00000000  00000316  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000348  2**2
+                  CONTENTS, READONLY
+  4 .debug_info   00000420  00000000  00000000  00000384  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_abbrev 000003e8  00000000  00000000  000007a4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_line   0000001a  00000000  00000000  00000b8c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_str    00000169  00000000  00000000  00000ba6  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0e c0       	rjmp	.+28     	; 0x1e <__ctors_end>
+   2:	20 c0       	rjmp	.+64     	; 0x44 <__bad_interrupt>
+   4:	1f c0       	rjmp	.+62     	; 0x44 <__bad_interrupt>
+   6:	1e c0       	rjmp	.+60     	; 0x44 <__bad_interrupt>
+   8:	1d c0       	rjmp	.+58     	; 0x44 <__bad_interrupt>
+   a:	1c c0       	rjmp	.+56     	; 0x44 <__bad_interrupt>
+   c:	1b c0       	rjmp	.+54     	; 0x44 <__bad_interrupt>
+   e:	1a c0       	rjmp	.+52     	; 0x44 <__bad_interrupt>
+  10:	19 c0       	rjmp	.+50     	; 0x44 <__bad_interrupt>
+  12:	18 c0       	rjmp	.+48     	; 0x44 <__bad_interrupt>
+  14:	17 c0       	rjmp	.+46     	; 0x44 <__bad_interrupt>
+  16:	16 c0       	rjmp	.+44     	; 0x44 <__bad_interrupt>
+  18:	15 c0       	rjmp	.+42     	; 0x44 <__bad_interrupt>
+  1a:	14 c0       	rjmp	.+40     	; 0x44 <__bad_interrupt>
+  1c:	13 c0       	rjmp	.+38     	; 0x44 <__bad_interrupt>
+
+0000001e <__ctors_end>:
+  1e:	11 24       	eor	r1, r1
+  20:	1f be       	out	0x3f, r1	; 63
+  22:	cf e5       	ldi	r28, 0x5F	; 95
+  24:	d2 e0       	ldi	r29, 0x02	; 2
+  26:	de bf       	out	0x3e, r29	; 62
+  28:	cd bf       	out	0x3d, r28	; 61
+
+0000002a <__do_copy_data>:
+  2a:	10 e0       	ldi	r17, 0x00	; 0
+  2c:	a0 e6       	ldi	r26, 0x60	; 96
+  2e:	b0 e0       	ldi	r27, 0x00	; 0
+  30:	e2 e5       	ldi	r30, 0x52	; 82
+  32:	f2 e0       	ldi	r31, 0x02	; 2
+  34:	02 c0       	rjmp	.+4      	; 0x3a <__do_copy_data+0x10>
+  36:	05 90       	lpm	r0, Z+
+  38:	0d 92       	st	X+, r0
+  3a:	a0 3b       	cpi	r26, 0xB0	; 176
+  3c:	b1 07       	cpc	r27, r17
+  3e:	d9 f7       	brne	.-10     	; 0x36 <__do_copy_data+0xc>
+  40:	d6 d0       	rcall	.+428    	; 0x1ee <main>
+  42:	05 c1       	rjmp	.+522    	; 0x24e <_exit>
+
+00000044 <__bad_interrupt>:
+  44:	dd cf       	rjmp	.-70     	; 0x0 <__vectors>
+
+00000046 <i2c_init>:
+  46:	8d b1       	in	r24, 0x0d	; 13
+  48:	8a 62       	ori	r24, 0x2A	; 42
+  4a:	8d b9       	out	0x0d, r24	; 13
+  4c:	8e b1       	in	r24, 0x0e	; 14
+  4e:	80 6f       	ori	r24, 0xF0	; 240
+  50:	8e b9       	out	0x0e, r24	; 14
+  52:	87 b3       	in	r24, 0x17	; 23
+  54:	85 60       	ori	r24, 0x05	; 5
+  56:	87 bb       	out	0x17, r24	; 23
+  58:	88 b3       	in	r24, 0x18	; 24
+  5a:	85 60       	ori	r24, 0x05	; 5
+  5c:	88 bb       	out	0x18, r24	; 24
+  5e:	7f 9a       	sbi	0x0f, 7	; 15
+  60:	08 95       	ret
+
+00000062 <i2c_start>:
+  62:	c0 98       	cbi	0x18, 0	; 24
+  64:	82 e0       	ldi	r24, 0x02	; 2
+  66:	8a 95       	dec	r24
+  68:	f1 f7       	brne	.-4      	; 0x66 <i2c_start+0x4>
+  6a:	00 c0       	rjmp	.+0      	; 0x6c <i2c_start+0xa>
+  6c:	c2 98       	cbi	0x18, 2	; 24
+  6e:	82 e0       	ldi	r24, 0x02	; 2
+  70:	8a 95       	dec	r24
+  72:	f1 f7       	brne	.-4      	; 0x70 <i2c_start+0xe>
+  74:	00 c0       	rjmp	.+0      	; 0x76 <i2c_start+0x14>
+  76:	c0 9a       	sbi	0x18, 0	; 24
+  78:	77 9b       	sbis	0x0e, 7	; 14
+  7a:	fe cf       	rjmp	.-4      	; 0x78 <i2c_start+0x16>
+  7c:	1f b8       	out	0x0f, r1	; 15
+  7e:	77 9a       	sbi	0x0e, 7	; 14
+  80:	08 95       	ret
+
+00000082 <i2c_stop>:
+  82:	c0 9a       	sbi	0x18, 0	; 24
+  84:	82 e0       	ldi	r24, 0x02	; 2
+  86:	8a 95       	dec	r24
+  88:	f1 f7       	brne	.-4      	; 0x86 <i2c_stop+0x4>
+  8a:	00 c0       	rjmp	.+0      	; 0x8c <i2c_stop+0xa>
+  8c:	c2 9a       	sbi	0x18, 2	; 24
+  8e:	7f 9a       	sbi	0x0f, 7	; 15
+  90:	82 e0       	ldi	r24, 0x02	; 2
+  92:	8a 95       	dec	r24
+  94:	f1 f7       	brne	.-4      	; 0x92 <i2c_stop+0x10>
+  96:	00 c0       	rjmp	.+0      	; 0x98 <i2c_stop+0x16>
+  98:	08 95       	ret
+
+0000009a <i2c_transfer>:
+  9a:	76 99       	sbic	0x0e, 6	; 14
+  9c:	0b c0       	rjmp	.+22     	; 0xb4 <i2c_transfer+0x1a>
+  9e:	82 e0       	ldi	r24, 0x02	; 2
+  a0:	8a 95       	dec	r24
+  a2:	f1 f7       	brne	.-4      	; 0xa0 <i2c_transfer+0x6>
+  a4:	00 c0       	rjmp	.+0      	; 0xa6 <i2c_transfer+0xc>
+  a6:	68 9a       	sbi	0x0d, 0	; 13
+  a8:	82 e0       	ldi	r24, 0x02	; 2
+  aa:	8a 95       	dec	r24
+  ac:	f1 f7       	brne	.-4      	; 0xaa <i2c_transfer+0x10>
+  ae:	00 c0       	rjmp	.+0      	; 0xb0 <i2c_transfer+0x16>
+  b0:	68 9a       	sbi	0x0d, 0	; 13
+  b2:	f3 cf       	rjmp	.-26     	; 0x9a <i2c_transfer>
+  b4:	82 e0       	ldi	r24, 0x02	; 2
+  b6:	8a 95       	dec	r24
+  b8:	f1 f7       	brne	.-4      	; 0xb6 <i2c_transfer+0x1c>
+  ba:	00 c0       	rjmp	.+0      	; 0xbc <i2c_transfer+0x22>
+  bc:	76 9a       	sbi	0x0e, 6	; 14
+  be:	08 95       	ret
+
+000000c0 <i2c_ack>:
+  c0:	b8 98       	cbi	0x17, 0	; 23
+  c2:	8e b1       	in	r24, 0x0e	; 14
+  c4:	8e 60       	ori	r24, 0x0E	; 14
+  c6:	8e b9       	out	0x0e, r24	; 14
+  c8:	e8 df       	rcall	.-48     	; 0x9a <i2c_transfer>
+  ca:	b8 9a       	sbi	0x17, 0	; 23
+  cc:	08 95       	ret
+
+000000ce <i2c_Write>:
+  ce:	8f b9       	out	0x0f, r24	; 15
+  d0:	e4 cf       	rjmp	.-56     	; 0x9a <i2c_transfer>
+
+000000d2 <lcd_i2c_cmd>:
+  d2:	cf 93       	push	r28
+  d4:	c8 2f       	mov	r28, r24
+  d6:	c5 df       	rcall	.-118    	; 0x62 <i2c_start>
+  d8:	8e e4       	ldi	r24, 0x4E	; 78
+  da:	8f b9       	out	0x0f, r24	; 15
+  dc:	de df       	rcall	.-68     	; 0x9a <i2c_transfer>
+  de:	f0 df       	rcall	.-32     	; 0xc0 <i2c_ack>
+  e0:	cf b9       	out	0x0f, r28	; 15
+  e2:	db df       	rcall	.-74     	; 0x9a <i2c_transfer>
+  e4:	ed df       	rcall	.-38     	; 0xc0 <i2c_ack>
+  e6:	cf 91       	pop	r28
+  e8:	cc cf       	rjmp	.-104    	; 0x82 <i2c_stop>
+
+000000ea <lcd_command_i2c>:
+  ea:	cf 93       	push	r28
+  ec:	df 93       	push	r29
+  ee:	c8 2f       	mov	r28, r24
+  f0:	80 7f       	andi	r24, 0xF0	; 240
+  f2:	d8 2f       	mov	r29, r24
+  f4:	d8 60       	ori	r29, 0x08	; 8
+  f6:	8c 60       	ori	r24, 0x0C	; 12
+  f8:	ec df       	rcall	.-40     	; 0xd2 <lcd_i2c_cmd>
+  fa:	82 e0       	ldi	r24, 0x02	; 2
+  fc:	8a 95       	dec	r24
+  fe:	f1 f7       	brne	.-4      	; 0xfc <lcd_command_i2c+0x12>
+ 100:	00 c0       	rjmp	.+0      	; 0x102 <lcd_command_i2c+0x18>
+ 102:	8d 2f       	mov	r24, r29
+ 104:	e6 df       	rcall	.-52     	; 0xd2 <lcd_i2c_cmd>
+ 106:	8f e8       	ldi	r24, 0x8F	; 143
+ 108:	91 e0       	ldi	r25, 0x01	; 1
+ 10a:	01 97       	sbiw	r24, 0x01	; 1
+ 10c:	f1 f7       	brne	.-4      	; 0x10a <lcd_command_i2c+0x20>
+ 10e:	00 c0       	rjmp	.+0      	; 0x110 <lcd_command_i2c+0x26>
+ 110:	00 00       	nop
+ 112:	8c 2f       	mov	r24, r28
+ 114:	90 e0       	ldi	r25, 0x00	; 0
+ 116:	24 e0       	ldi	r18, 0x04	; 4
+ 118:	88 0f       	add	r24, r24
+ 11a:	99 1f       	adc	r25, r25
+ 11c:	2a 95       	dec	r18
+ 11e:	e1 f7       	brne	.-8      	; 0x118 <lcd_command_i2c+0x2e>
+ 120:	c8 2f       	mov	r28, r24
+ 122:	c8 60       	ori	r28, 0x08	; 8
+ 124:	8c 60       	ori	r24, 0x0C	; 12
+ 126:	d5 df       	rcall	.-86     	; 0xd2 <lcd_i2c_cmd>
+ 128:	92 e0       	ldi	r25, 0x02	; 2
+ 12a:	9a 95       	dec	r25
+ 12c:	f1 f7       	brne	.-4      	; 0x12a <lcd_command_i2c+0x40>
+ 12e:	00 c0       	rjmp	.+0      	; 0x130 <lcd_command_i2c+0x46>
+ 130:	8c 2f       	mov	r24, r28
+ 132:	8b 7f       	andi	r24, 0xFB	; 251
+ 134:	ce df       	rcall	.-100    	; 0xd2 <lcd_i2c_cmd>
+ 136:	8f e9       	ldi	r24, 0x9F	; 159
+ 138:	9f e0       	ldi	r25, 0x0F	; 15
+ 13a:	01 97       	sbiw	r24, 0x01	; 1
+ 13c:	f1 f7       	brne	.-4      	; 0x13a <lcd_command_i2c+0x50>
+ 13e:	00 c0       	rjmp	.+0      	; 0x140 <lcd_command_i2c+0x56>
+ 140:	00 00       	nop
+ 142:	df 91       	pop	r29
+ 144:	cf 91       	pop	r28
+ 146:	08 95       	ret
+
+00000148 <lcd_data_i2c>:
+ 148:	cf 93       	push	r28
+ 14a:	df 93       	push	r29
+ 14c:	c8 2f       	mov	r28, r24
+ 14e:	80 7f       	andi	r24, 0xF0	; 240
+ 150:	d8 2f       	mov	r29, r24
+ 152:	d8 60       	ori	r29, 0x08	; 8
+ 154:	8d 60       	ori	r24, 0x0D	; 13
+ 156:	bd df       	rcall	.-134    	; 0xd2 <lcd_i2c_cmd>
+ 158:	82 e0       	ldi	r24, 0x02	; 2
+ 15a:	8a 95       	dec	r24
+ 15c:	f1 f7       	brne	.-4      	; 0x15a <lcd_data_i2c+0x12>
+ 15e:	00 c0       	rjmp	.+0      	; 0x160 <lcd_data_i2c+0x18>
+ 160:	8d 2f       	mov	r24, r29
+ 162:	81 60       	ori	r24, 0x01	; 1
+ 164:	b6 df       	rcall	.-148    	; 0xd2 <lcd_i2c_cmd>
+ 166:	8f e8       	ldi	r24, 0x8F	; 143
+ 168:	91 e0       	ldi	r25, 0x01	; 1
+ 16a:	01 97       	sbiw	r24, 0x01	; 1
+ 16c:	f1 f7       	brne	.-4      	; 0x16a <lcd_data_i2c+0x22>
+ 16e:	00 c0       	rjmp	.+0      	; 0x170 <lcd_data_i2c+0x28>
+ 170:	00 00       	nop
+ 172:	8c 2f       	mov	r24, r28
+ 174:	90 e0       	ldi	r25, 0x00	; 0
+ 176:	24 e0       	ldi	r18, 0x04	; 4
+ 178:	88 0f       	add	r24, r24
+ 17a:	99 1f       	adc	r25, r25
+ 17c:	2a 95       	dec	r18
+ 17e:	e1 f7       	brne	.-8      	; 0x178 <lcd_data_i2c+0x30>
+ 180:	c8 2f       	mov	r28, r24
+ 182:	c8 60       	ori	r28, 0x08	; 8
+ 184:	8d 60       	ori	r24, 0x0D	; 13
+ 186:	a5 df       	rcall	.-182    	; 0xd2 <lcd_i2c_cmd>
+ 188:	92 e0       	ldi	r25, 0x02	; 2
+ 18a:	9a 95       	dec	r25
+ 18c:	f1 f7       	brne	.-4      	; 0x18a <lcd_data_i2c+0x42>
+ 18e:	00 c0       	rjmp	.+0      	; 0x190 <lcd_data_i2c+0x48>
+ 190:	8c 2f       	mov	r24, r28
+ 192:	8b 7f       	andi	r24, 0xFB	; 251
+ 194:	81 60       	ori	r24, 0x01	; 1
+ 196:	9d df       	rcall	.-198    	; 0xd2 <lcd_i2c_cmd>
+ 198:	8f e9       	ldi	r24, 0x9F	; 159
+ 19a:	9f e0       	ldi	r25, 0x0F	; 15
+ 19c:	01 97       	sbiw	r24, 0x01	; 1
+ 19e:	f1 f7       	brne	.-4      	; 0x19c <lcd_data_i2c+0x54>
+ 1a0:	00 c0       	rjmp	.+0      	; 0x1a2 <lcd_data_i2c+0x5a>
+ 1a2:	00 00       	nop
+ 1a4:	df 91       	pop	r29
+ 1a6:	cf 91       	pop	r28
+ 1a8:	08 95       	ret
+
+000001aa <lcd_string_i2c>:
+ 1aa:	cf 93       	push	r28
+ 1ac:	df 93       	push	r29
+ 1ae:	ec 01       	movw	r28, r24
+ 1b0:	89 91       	ld	r24, Y+
+ 1b2:	88 23       	and	r24, r24
+ 1b4:	11 f0       	breq	.+4      	; 0x1ba <lcd_string_i2c+0x10>
+ 1b6:	c8 df       	rcall	.-112    	; 0x148 <lcd_data_i2c>
+ 1b8:	fb cf       	rjmp	.-10     	; 0x1b0 <lcd_string_i2c+0x6>
+ 1ba:	df 91       	pop	r29
+ 1bc:	cf 91       	pop	r28
+ 1be:	08 95       	ret
+
+000001c0 <lcd_init_i2c>:
+ 1c0:	8f e3       	ldi	r24, 0x3F	; 63
+ 1c2:	9c e9       	ldi	r25, 0x9C	; 156
+ 1c4:	01 97       	sbiw	r24, 0x01	; 1
+ 1c6:	f1 f7       	brne	.-4      	; 0x1c4 <lcd_init_i2c+0x4>
+ 1c8:	00 c0       	rjmp	.+0      	; 0x1ca <lcd_init_i2c+0xa>
+ 1ca:	00 00       	nop
+ 1cc:	82 e0       	ldi	r24, 0x02	; 2
+ 1ce:	8d df       	rcall	.-230    	; 0xea <lcd_command_i2c>
+ 1d0:	88 e2       	ldi	r24, 0x28	; 40
+ 1d2:	8b df       	rcall	.-234    	; 0xea <lcd_command_i2c>
+ 1d4:	8c e0       	ldi	r24, 0x0C	; 12
+ 1d6:	89 df       	rcall	.-238    	; 0xea <lcd_command_i2c>
+ 1d8:	86 e0       	ldi	r24, 0x06	; 6
+ 1da:	87 df       	rcall	.-242    	; 0xea <lcd_command_i2c>
+ 1dc:	81 e0       	ldi	r24, 0x01	; 1
+ 1de:	85 df       	rcall	.-246    	; 0xea <lcd_command_i2c>
+ 1e0:	8f e9       	ldi	r24, 0x9F	; 159
+ 1e2:	9f e0       	ldi	r25, 0x0F	; 15
+ 1e4:	01 97       	sbiw	r24, 0x01	; 1
+ 1e6:	f1 f7       	brne	.-4      	; 0x1e4 <lcd_init_i2c+0x24>
+ 1e8:	00 c0       	rjmp	.+0      	; 0x1ea <lcd_init_i2c+0x2a>
+ 1ea:	00 00       	nop
+ 1ec:	08 95       	ret
+
+000001ee <main>:
+ 1ee:	cf 93       	push	r28
+ 1f0:	df 93       	push	r29
+ 1f2:	29 df       	rcall	.-430    	; 0x46 <i2c_init>
+ 1f4:	8f e1       	ldi	r24, 0x1F	; 31
+ 1f6:	9e e4       	ldi	r25, 0x4E	; 78
+ 1f8:	01 97       	sbiw	r24, 0x01	; 1
+ 1fa:	f1 f7       	brne	.-4      	; 0x1f8 <main+0xa>
+ 1fc:	00 c0       	rjmp	.+0      	; 0x1fe <main+0x10>
+ 1fe:	00 00       	nop
+ 200:	df df       	rcall	.-66     	; 0x1c0 <lcd_init_i2c>
+ 202:	80 e4       	ldi	r24, 0x40	; 64
+ 204:	72 df       	rcall	.-284    	; 0xea <lcd_command_i2c>
+ 206:	c0 e6       	ldi	r28, 0x60	; 96
+ 208:	d0 e0       	ldi	r29, 0x00	; 0
+ 20a:	89 91       	ld	r24, Y+
+ 20c:	9d df       	rcall	.-198    	; 0x148 <lcd_data_i2c>
+ 20e:	90 e0       	ldi	r25, 0x00	; 0
+ 210:	c0 3a       	cpi	r28, 0xA0	; 160
+ 212:	d9 07       	cpc	r29, r25
+ 214:	d1 f7       	brne	.-12     	; 0x20a <main+0x1c>
+ 216:	80 e8       	ldi	r24, 0x80	; 128
+ 218:	68 df       	rcall	.-304    	; 0xea <lcd_command_i2c>
+ 21a:	80 e0       	ldi	r24, 0x00	; 0
+ 21c:	95 df       	rcall	.-214    	; 0x148 <lcd_data_i2c>
+ 21e:	81 e0       	ldi	r24, 0x01	; 1
+ 220:	93 df       	rcall	.-218    	; 0x148 <lcd_data_i2c>
+ 222:	82 e0       	ldi	r24, 0x02	; 2
+ 224:	91 df       	rcall	.-222    	; 0x148 <lcd_data_i2c>
+ 226:	83 e0       	ldi	r24, 0x03	; 3
+ 228:	8f df       	rcall	.-226    	; 0x148 <lcd_data_i2c>
+ 22a:	84 e0       	ldi	r24, 0x04	; 4
+ 22c:	8d df       	rcall	.-230    	; 0x148 <lcd_data_i2c>
+ 22e:	85 e0       	ldi	r24, 0x05	; 5
+ 230:	8b df       	rcall	.-234    	; 0x148 <lcd_data_i2c>
+ 232:	86 e0       	ldi	r24, 0x06	; 6
+ 234:	89 df       	rcall	.-238    	; 0x148 <lcd_data_i2c>
+ 236:	87 e0       	ldi	r24, 0x07	; 7
+ 238:	87 df       	rcall	.-242    	; 0x148 <lcd_data_i2c>
+ 23a:	80 ec       	ldi	r24, 0xC0	; 192
+ 23c:	56 df       	rcall	.-340    	; 0xea <lcd_command_i2c>
+ 23e:	80 ea       	ldi	r24, 0xA0	; 160
+ 240:	90 e0       	ldi	r25, 0x00	; 0
+ 242:	b3 df       	rcall	.-154    	; 0x1aa <lcd_string_i2c>
+ 244:	80 e0       	ldi	r24, 0x00	; 0
+ 246:	90 e0       	ldi	r25, 0x00	; 0
+ 248:	df 91       	pop	r29
+ 24a:	cf 91       	pop	r28
+ 24c:	08 95       	ret
+
+0000024e <_exit>:
+ 24e:	f8 94       	cli
+
+00000250 <__stop_program>:
+ 250:	ff cf       	rjmp	.-2      	; 0x250 <__stop_program>

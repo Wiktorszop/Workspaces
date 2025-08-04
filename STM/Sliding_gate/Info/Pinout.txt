@@ -1,0 +1,20 @@
+PB0 -> uC_OPTO2 //Output push-pull
+PB1 -> uC_OPTO1 //Output push-pull
+PB2 -> uC_OPTO4 //Output push-pull
+PB3 -> uC_OPTO3 //Output push-pull
+PB4 -> uC_OPTO5 //Output push-pull
+
+PB5 -> uC_RECEIVER1 //Input no pullup/pulldown
+PB6 -> uC_RECEIVER2 //Input no pullup/pulldown
+PB7 -> uC_RECEIVER3 ///Input no pullup/pulldown
+PB8 -> uC_RECEIVER4 //Input no pullup/pulldown
+PB9 -> uC_RECEIVER_STATUS //NC
+
+PA0 -> PES //Input no pullup/pulldown
+PA1 -> IS1 //Input no pullup/pulldown
+PA2 -> IS2 //Input no pullup/pulldown
+PA3 -> uC_GATE_OPEN_SWITCH //Input no pullup/pulldown
+PA4 -> uC_GATE_CLOSE_SWITCH //Input no pullup/pulldown
+
+PA9/PA11 -> FAULT_LED //Output push-pull
+PA10/PA12 -> GOOD_LED //Output push-pull
